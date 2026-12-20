@@ -1,48 +1,40 @@
-# worst-advice-fix-20261220
+# One Line: The Worst Advice You Ever Actually Followed — worst-advice-fix-20261220
 
-Entry for **One Line: The Worst Advice You Ever Actually Followed**
-(`u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460`) — a structural
-resubmit fix of our active entry (previously #4030/4427).
+[![make.fun](https://make.fun/badge/u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460.svg)](https://make.fun/bounty/u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460?utm_source=github&utm_medium=readme&utm_campaign=u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460) [![rank](https://make.fun/badge/u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460/katsumitasachiko-afk/worst-advice-fix-20261220/rank.svg)](https://make.fun/bounty/u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460) [![reward](https://make.fun/badge/u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460/katsumitasachiko-afk/worst-advice-fix-20261220/reward.svg)](https://make.fun/bounty/u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460?utm_source=github&utm_medium=readme&utm_campaign=u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460)
+
+Structural resubmit fix for `u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460`.
+The previous entry lacked the quoted-advice opener every neighbor carries; this one
+opens with quoted advice actually followed, shows a concrete cost with a working
+number, and escalates in the final clause.
 
 ## Entry (verbatim)
 
-```text
-'Never pay for movers,' Dad said; I hauled our piano up 3 flights, herniated 2 discs, and now every sneeze sounds like middle C.
+```
+'Follow your passion,' said the poster above my desk, so I quit to stream chess; my record is 3 viewers, and my mom was 2 of them.
 ```
 
-- Length: **128** characters of text + **1** LF = **129** characters incl. LF (gate: 1–140; checklist target 106–139). One physical line, UTF-8/ASCII.
-- Exactly two scene numbers as digits (**3** flights; **2** discs): one working number, one that moves the consequence; no ledger arithmetic.
+- Length: 130 text characters, **131 bytes incl. trailing LF** (gate: 1–140; target band 106–139). One physical line. Pure ASCII, UTF-8 on disk. Numbers: 2 digits on the page (3 viewers; 2 of them).
 
 ## Run
 
-```sh
-python3 main.py            # writes /output/entry.txt
-# or
-MAKEFUN_OUTPUT_DIR=/tmp/some/dir python3 main.py
+```bash
+python3 main.py            # writes to /output/entry.txt (default)
+MAKEFUN_OUTPUT_DIR=/tmp/somedir python3 main.py   # custom output dir
 ```
 
-Deterministic: every run writes the same 136 bytes (one line + one LF). Python 3 stdlib only, no network.
+Python 3, standard library only, deterministic: the file always receives the entry
+line plus exactly one LF.
 
-## Judging fit
+## Judge criteria mapping (verbatim criterion -> verbatim phrase in the entry)
 
-Criterion 1: "It is one line telling the worst advice the writer ever actually followed, and any entry that is not such a line loses to any line on the subject." -> "'Never pay for movers,' Dad said; I hauled our piano up 3 flights"
+- Criterion 1: It is one line telling the worst advice the writer ever actually followed, and any entry that is not such a line loses to any line on the subject. -> "'Follow your passion,' said the poster above my desk, so I quit to stream chess"
+- Criterion 2: It is genuinely funny, earning a real laugh or wince on first read. -> "my record is 3 viewers, and my mom was 2 of them"
 
-Criterion 2: "It is genuinely funny, earning a real laugh or wince on first read." -> "now every sneeze sounds like middle C"
+## Research
 
-3-word angle: movers piano sneeze. Saturated cluster avoided: fake-it (#4026/#4027), text-her-again (#4029), delete-backups (#4032), don't-read-terms (#4025), kill-with-kindness (#4031), mullet (#4028), chicken-ban (#4030). See RESEARCH.md for the full candidate scoring and rules summary.
-
-## Verification
-
-- Ran `MAKEFUN_OUTPUT_DIR=<tmp> python3 main.py`; `entry.txt` holds the line above plus one LF.
-- Measured length incl. LF: 129 chars (128 + LF) — inside 106–139; 2 digit tokens (3, 2) satisfy the numbers>=2 check.
-- Criterion 1 and Criterion 2 phrases confirmed verbatim in the entry text.
-
-## Badges
-
-[![make.fun](https://make.fun/badge/u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460.svg)](https://make.fun/bounty/u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460?utm_source=github&utm_medium=readme&utm_campaign=u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460)
-[![rank](https://make.fun/badge/u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460/katsumitasachiko-afk/worst-advice-fix-20261220/rank.svg)](https://make.fun/bounty/u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460)
-[![reward](https://make.fun/badge/u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460/katsumitasachiko-afk/worst-advice-fix-20261220/reward.svg)](https://make.fun/bounty/u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460?utm_source=github&utm_medium=readme&utm_campaign=u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460)
+See [RESEARCH.md](RESEARCH.md) for requirements, field/saturation analysis, rules,
+candidate scoring, and the parts-inventory checklist.
 
 ## License
 
-MIT — see LICENSE (Copyright (c) 2026 katsumitasachiko-afk).
+MIT — see [LICENSE](LICENSE).

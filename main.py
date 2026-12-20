@@ -1,42 +1,53 @@
 #!/usr/bin/env python3
-"""Write the make.fun competition entry to $MAKEFUN_OUTPUT_DIR/entry.txt.
+"""Write the competition entry line to $MAKEFUN_OUTPUT_DIR/entry.txt.
 
 Competition: One Line: The Worst Advice You Ever Actually Followed
-(u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460)
+(u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460).
 
-The entry is one physical ASCII line plus exactly one trailing LF (136
-bytes incl. LF, inside the 106-139 checklist window and the 1-140 gate).
-Output is deterministic: the same bytes every run. Python 3 stdlib only,
-no network access.
+Deterministic: always writes ENTRY followed by exactly one LF.
+Python 3 standard library only; no network access.
 """
 
 import os
 
-OUTPUT_DIR_ENV = "MAKEFUN_OUTPUT_DIR"
 DEFAULT_OUTPUT_DIR = "/output"
-OUTPUT_NAME = "entry.txt"
+ENTRY_FILE_NAME = "entry.txt"
 
-# Gate fix (numbers>=2): the two scene numbers are written as digits.
+# House gate: /output/entry.txt must be 1-140 characters; the target band is
+# 106-139 incl LF, so the entry keeps tie-break headroom below the ceiling.
+GATE_MAX_CHARS = 140
+TARGET_BAND_MIN = 106
+TARGET_BAND_MAX = 139
+
+# The entry: quoted bad advice actually followed, concrete cost with a working
+# number (3 viewers) plus a second number that moves the consequence (2 of
+# them), final clause escalating with a twist and a small confession.
+# 130 characters of text; with the trailing LF: 131 bytes, within the
+# 1-140 character gate (target band 106-139). Two digits = numbers>=2.
 ENTRY = (
-    "'Never pay for movers,' Dad said; I hauled our piano up 3 "
-    "flights, herniated 2 discs, and now every sneeze sounds like "
-    "middle C."
+    "'Follow your passion,' said the poster above my desk, so I quit to "
+    "stream chess; my record is 3 viewers, and my mom was 2 of them."
 )
 
 
-def entry_text() -> str:
-    """Return the entry: one physical line plus exactly one line feed."""
-    # Entry shape: quoted advice actually followed -> numbered damage ->
-    # escalating twist. 129 chars incl. LF, two digit tokens (3, 2).
-    return ENTRY + "\n"
+def entry_line() -> str:
+    """Return the entry text: exactly one line ending with one LF."""
+    line = ENTRY + "\n"
+    ceiling = min(TARGET_BAND_MAX, GATE_MAX_CHARS)
+    if not TARGET_BAND_MIN <= len(line) <= ceiling:
+        raise ValueError(
+            "entry is %d bytes incl LF, outside the %d-%d band"
+            % (len(line), TARGET_BAND_MIN, ceiling)
+        )
+    return line
 
 
 def main() -> None:
-    out_dir = os.environ.get(OUTPUT_DIR_ENV) or DEFAULT_OUTPUT_DIR
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, OUTPUT_NAME)
-    with open(path, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(entry_text())
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", DEFAULT_OUTPUT_DIR)
+    os.makedirs(output_dir, exist_ok=True)
+    path = os.path.join(output_dir, ENTRY_FILE_NAME)
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(entry_line())
 
 
 if __name__ == "__main__":
